@@ -25,11 +25,11 @@ from gym_chess.envs import Chess
 from gym_chess.alphazero import BoardEncoding, MoveEncoding
 
 
-def _make_env(encode=False):
+def _make_env(encode=False, history_length=8):
     env = Chess()
 
     if encode:
-        env = BoardEncoding(env)
+        env = BoardEncoding(env, history_length=history_length)
         env = MoveEncoding(env)
 
     return env
@@ -45,4 +45,11 @@ register(
     id='ChessAlphaZero-v0',
     entry_point='gym_chess:_make_env',
     kwargs={ 'encode': True },
+)
+
+
+register(
+    id='ChessAlphaZero-Markov',
+    entry_point='gym_chess:_make_env',
+    kwargs={ 'encode': True, 'history_length': 1 }
 )
