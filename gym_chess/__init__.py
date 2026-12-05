@@ -49,7 +49,7 @@ register(
 
 
 register(
-    id='ChessAlphaZero-Markov',
+    id='ChessAlphaZeroMarkov-v0',
     entry_point='gym_chess:_make_env',
     kwargs={ 'encode': True, 'history_length': 1 }
 )
