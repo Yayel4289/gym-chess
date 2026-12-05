@@ -89,6 +89,13 @@ class Chess(gym.Env):
 
         return self._observation()
 
+    def set(self, board: chess.Board) -> chess.Board:
+
+        self._board = board
+        self._ready = True
+
+        return self._observation()
+
 
     def step(self, action: chess.Move) -> Tuple[chess.Board, float, bool, None]:
 
